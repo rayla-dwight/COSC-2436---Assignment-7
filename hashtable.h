@@ -26,7 +26,6 @@ class HashTable {
     ****************/
     bool getData(int, std::string*) const;
     int count() const;
-    void analyze() const;
 
     /***************
     Setters/Mutators
@@ -37,6 +36,7 @@ class HashTable {
     /***************
     Print Methods
     ***************/
+    void analyze() const;
     void print() const;
 
     private:
