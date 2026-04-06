@@ -1076,6 +1076,130 @@ void runHashTableDeterministicTests() {
     testHashTableAnalyze();
 }
 
+// Randomized tests
+void runHashTableRandomizedTests() {
+    /*************************************************
+    * Runs all randomized HashTable tests.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Executes randomized stress testing for the HashTable.
+    *************************************************/
+    printSectionHeader("HASH TABLE RANDOMIZED TESTS");
+
+    printTestHeader("testHashTableRandomizedStress");
+    testHashTableRandomizedStress();
+}
+
+void testHashTableRandomizedStress() {
+    /*************************************************
+    * Performs randomized stress testing on the HashTable.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Uses a simple vector-based oracle to verify insert, remove,
+    *       getData, and count behavior over many operations.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+
+    std::vector<int> oracleIds;
+    std::vector<std::string> oracleData;
+
+    const int OPERATIONS = 1000;
+    int operation = 0;
+    int id = 0;
+    int index = -1;
+    int expectedCount = 0;
+    bool expectedFound = false;
+    bool insertResult = false;
+    bool removeResult = false;
+    bool getResult = false;
+    std::string value = "";
+    std::string actualData = "";
+
+    for (int i = 0; i < OPERATIONS && passed; i++) {
+        operation = rand() % 3;
+        id = (rand() % 50) + 1;
+        value = "value_" + std::to_string(id);
+
+        index = -1;
+        expectedFound = false;
+
+        for (int j = 0; j < static_cast<int>(oracleIds.size()) && !expectedFound; j++) {
+            if (oracleIds[j] == id) {
+                expectedFound = true;
+                index = j;
+            }
+        }
+
+        if (operation == 0) {
+            insertResult = table.insert(id, &value);
+
+            if (!expectedFound) {
+                oracleIds.push_back(id);
+                oracleData.push_back(value);
+
+                if (!insertResult) {
+                    passed = false;
+                    printFailureDetail("insert failed when oracle expected success.");
+                }
+            } else {
+                if (insertResult) {
+                    passed = false;
+                    printFailureDetail("insert succeeded on duplicate id when oracle expected failure.");
+                }
+            }
+        } else if (operation == 1) {
+            removeResult = table.remove(id);
+
+            if (expectedFound) {
+                oracleIds.erase(oracleIds.begin() + index);
+                oracleData.erase(oracleData.begin() + index);
+
+                if (!removeResult) {
+                    passed = false;
+                    printFailureDetail("remove failed when oracle expected success.");
+                }
+            } else {
+                if (removeResult) {
+                    passed = false;
+                    printFailureDetail("remove succeeded on missing id when oracle expected failure.");
+                }
+            }
+        } else {
+            actualData = "not cleared";
+            getResult = table.getData(id, &actualData);
+
+            if (getResult != expectedFound) {
+                passed = false;
+                printFailureDetail("getData result did not match oracle expectation.");
+            }
+
+            if (!expectedFound && actualData != "") {
+                passed = false;
+                printFailureDetail("Expected missing getData call to clear output string.");
+            }
+
+            if (expectedFound && actualData != oracleData[index]) {
+                passed = false;
+                printFailureDetail("getData returned incorrect string data.");
+            }
+        }
+
+        expectedCount = static_cast<int>(oracleIds.size());
+
+        if (table.count() != expectedCount) {
+            passed = false;
+            printFailureDetail("count did not match oracle size.");
+        }
+    }
+
+    printTestResult("testHashTableRandomizedStress", passed);
+}
+
 /****************************
 Condensed test runners
 ****************************/
