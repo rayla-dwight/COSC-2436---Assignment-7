@@ -58,7 +58,23 @@ bool HashTable::getData(int id, std::string* data) const {
     return success;
 }
 
+int HashTable::count() const {
+    /*************************************************
+    * Counts the total number of entries currently stored in the hash table.
+    *
+    * @param na : na
+    * @exception : na
+    * @return (int) : the total number of nodes across all linked list buckets
+    * @note none
+    *************************************************/
+    int total = 0;
 
+    for (int i = 0; i < SIZE; i++) {
+        total += list[i].getSize();
+    }
+
+    return total;
+}
 
 
 /****************
