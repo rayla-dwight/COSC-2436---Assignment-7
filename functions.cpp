@@ -1049,7 +1049,7 @@ void testHashTablePrint() {
 
     table.insert(1, &v1);
     table.insert(10, &v2);   // collision with 1
-    table.insert(2, &v3)
+    table.insert(2, &v3);
     table.insert(7, &v4);
     table.insert(22, &v5);
 
