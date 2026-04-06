@@ -69,3 +69,94 @@ void printFailureDetail(const std::string& detail) {
     *************************************************/
     std::cout << "       " << detail << std::endl;
 }
+
+void testLinkedListStartsEmpty() {
+    /*************************************************
+    * Tests that a newly constructed LinkedList is empty.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies size is zero and getNode fails properly.
+    *************************************************/
+    LinkedList list;
+    bool passed = true;
+    Data data;
+
+    if (list.getSize() != 0) {
+        passed = false;
+        printFailureDetail("Expected size 0 on new list.");
+    }
+
+    if (list.getNode(1, &data)) {
+        passed = false;
+        printFailureDetail("Expected getNode to fail on empty list.");
+    }
+
+    printTestResult("testLinkedListStartsEmpty", passed);
+}
+
+void testLinkedListSingleInsert() {
+    /*************************************************
+    * Tests inserting a single node into the LinkedList.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies size and retrieval after one insert.
+    *************************************************/
+    LinkedList list;
+    bool passed = true;
+    Data data;
+    std::string value = "one";
+
+    if (!list.addNode(1, &value)) {
+        passed = false;
+        printFailureDetail("Expected addNode to succeed.");
+    }
+
+    if (list.getSize() != 1) {
+        passed = false;
+        printFailureDetail("Expected size to be 1.");
+    }
+
+    if (!list.getNode(1, &data) || data.data != "one") {
+        passed = false;
+        printFailureDetail("Expected to retrieve inserted value.");
+    }
+
+    printTestResult("testLinkedListSingleInsert", passed);
+}
+
+void testLinkedListMultipleInsert() {
+    /*************************************************
+    * Tests inserting multiple nodes into the LinkedList.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies all nodes exist and size is correct.
+    *************************************************/
+    LinkedList list;
+    bool passed = true;
+    Data data;
+
+    std::string v1 = "one";
+    std::string v2 = "two";
+    std::string v3 = "three";
+
+    list.addNode(1, &v1);
+    list.addNode(2, &v2);
+    list.addNode(3, &v3);
+
+    if (list.getSize() != 3) {
+        passed = false;
+        printFailureDetail("Expected size to be 3.");
+    }
+
+    if (!list.getNode(1, &data) || data.data != "one") passed = false;
+    if (!list.getNode(2, &data) || data.data != "two") passed = false;
+    if (!list.getNode(3, &data) || data.data != "three") passed = false;
+
+    printTestResult("testLinkedListMultipleInsert", passed);
+}
