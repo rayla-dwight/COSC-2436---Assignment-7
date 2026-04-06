@@ -11,4 +11,42 @@
 
 #include "linkedlist.h"
 
+#define SIZE 9
+
+class HashTable {
+
+    public:
+    /************************
+    Constructor/Deconstructor
+    ************************/
+    explicit HashTable(int);
+
+    ~HashTable();
+
+    /****************
+    Getters/Accessors
+    ****************/
+    bool getData(int, std::string*) const;
+    int count() const;
+    void print() const;
+    void analyze() const;
+
+    /***************
+    Setters/Mutators
+    ***************/
+    bool insert(int, std::string*);
+    bool remove(int);
+
+    private:
+    /***************
+    Setters/Mutators
+    ***************/
+    int hash(int) const;
+
+    /*********
+    Attributes
+    *********/
+    LinkedList list[SIZE];
+};
+
 #endif //CLASSES_HASHTABLE_H
