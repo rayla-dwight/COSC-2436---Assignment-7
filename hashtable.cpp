@@ -88,9 +88,22 @@ bool HashTable::insert(int id, std::string* data) {
     * @exception na : na
     * @return (bool) : true if insertion was successful, false otherwise
     * @note The id must be unique across the entire table and greater than zero.
-*************************************************/
+    *************************************************/
     int index = hash(id);
     return list[index].addNode(id, data);
+}
+
+bool HashTable::remove(int id) {
+    /*************************************************
+    * Removes the entry with the given id from the hash table.
+    *
+    * @param (int) id : the integer identifier of the entry to be removed from the hash table
+    * @exception na : na
+    * @return (bool) : true if the entry was found and removed, false otherwise
+    * @note none
+    *************************************************/
+    int index = hash(id);
+    return list[index].deleteNode(id);
 }
 
 /****************
