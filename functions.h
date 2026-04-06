@@ -6,7 +6,7 @@
 * testing functions are located here.
 ***********************************************************/
 
-#ifndef UNTITLED_FUNCTIONS_H
-#define UNTITLED_FUNCTIONS_H
+#ifndef HASHTABLE_TEST_FUNCTIONS_H
+#define HASHTABLE_TEST_FUNCTIONS_H
 
-#endif //UNTITLED_FUNCTIONS_H
+#endif //HASHTABLE_TEST_FUNCTIONS_H

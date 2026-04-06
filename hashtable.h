@@ -6,7 +6,7 @@
 * functions are located here.
 ***********************************************************/
 
-#ifndef UNTITLED_HASHTABLE_H
-#define UNTITLED_HASHTABLE_H
+#ifndef CLASSES_HASHTABLE_H
+#define CLASSES_HASHTABLE_H
 
-#endif //UNTITLED_HASHTABLE_H
+#endif //CLASSES_HASHTABLE_H
