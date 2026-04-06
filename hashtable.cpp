@@ -118,35 +118,12 @@ void HashTable::analyze() {
     * @return na : na
     * @note The average list size is computed using only non-empty buckets.
     *************************************************/
-    int smallest = list[0].getSize();
-    int largest = list[0].getSize();
-    int emptyCount = 0;
-    int filledCount = 0;
-    int totalNodes = 0;
-    int average = 0; // corrected AI from double to match assignment style
+    int smallest;
+    int largest;
+    int emptyCount;
+    int average;
 
-    for (int i = 0; i < SIZE; i++) {
-        int currentSize = list[i].getSize();
-
-        if (currentSize < smallest) {
-            smallest = currentSize;
-        }
-
-        if (currentSize > largest) {
-            largest = currentSize;
-        }
-
-        if (currentSize == 0) {
-            emptyCount++;
-        } else {
-            filledCount++;
-            totalNodes += currentSize;
-        }
-    }
-
-    if (filledCount > 0) {
-        average = totalNodes / filledCount;
-    }
+    getStats(&smallest, &largest, &emptyCount, &average);
 
     std::cout << "smallest list: " << smallest << " nodes" << std::endl;
     std::cout << "largest list: " << largest << " nodes" << std::endl;
@@ -154,7 +131,7 @@ void HashTable::analyze() {
     std::cout << "number of empty table entries: " << emptyCount << std::endl;
 }
 
-void HashTable::print() {
+void HashTable::print() const {
     /*************************************************
     * Prints the contents of the hash table by traversing each bucket.
     *
@@ -172,6 +149,45 @@ void HashTable::print() {
 /*************************************
 Private Methods
 *************************************/
+/****************
+Getters/Accessors
+****************/
+void HashTable::getStats(int* smallest, int* largest, int* emptyCount, int* average) {
+    int numFilledHashes = 0;
+    int totalNodes = 0;
+
+    *smallest = list[0].getSize();
+    *largest = list[0].getSize();
+    *emptyCount = 0;
+    *average = 0;
+
+    for (int i = 0; i < SIZE; i++) {
+        int currentSize = list[i].getSize();
+
+        if (currentSize < *smallest) {
+            *smallest = currentSize;
+        }
+
+        if (currentSize > *largest) {
+            *largest = currentSize;
+        }
+
+        if (list[i].isEmpty()) {
+            (*emptyCount)++;
+        } else {
+            numFilledHashes++;
+            totalNodes += currentSize;
+        }
+    }
+
+    if (numFilledHashes > 0) {
+        *average = totalNodes / numFilledHashes;
+    }
+}
+
+/****************
+Setters/Mutators
+****************/
 int HashTable::hash(int id) const {
     /****************************************************************
     The hashing function which maps unique integer ids to hash table indeces.

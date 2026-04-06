@@ -36,10 +36,15 @@ class HashTable {
     /***************
     Print Methods
     ***************/
-    void analyze() const;
+    void analyze();
     void print() const;
 
     private:
+    /****************
+    Getters/Accessors
+    ****************/
+    void getStats(int* smallest, int* largest, int* emptyCount, int* average);
+
     /***************
     Setters/Mutators
     ***************/
