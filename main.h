@@ -10,4 +10,9 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+#include "linkedlist.h"
+#include "functions.h"
+
+int main();
+
 #endif //MAIN_H
