@@ -79,6 +79,19 @@ int HashTable::count() const {
 /****************
 Setters/Mutators
 ****************/
+bool HashTable::insert(int id, std::string* data) {
+    /*************************************************
+    * Inserts a new entry into the hash table.
+    *
+    * @param (int) id : the integer identifier for the data to be inserted
+    * @param (string*) data : a pointer to the string data to be stored in the hash table
+    * @exception na : na
+    * @return (bool) : true if insertion was successful, false otherwise
+    * @note The id must be unique across the entire table and greater than zero.
+*************************************************/
+    int index = hash(id);
+    return list[index].addNode(id, data);
+}
 
 /****************
 Print Methods
