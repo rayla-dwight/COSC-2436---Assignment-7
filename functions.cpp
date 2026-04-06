@@ -1029,6 +1029,36 @@ void testHashTableAnalyze() {
     printTestResult("testHashTableAnalyze", passed);
 }
 
+void testHashTablePrint() {
+    /*************************************************
+    * Tests the print method of the HashTable.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note This is a visual verification test. PASS means print ran.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+
+    std::string v1 = "one";
+    std::string v2 = "two";
+    std::string v3 = "three";
+    std::string v4 = "four";
+    std::string v5 = "five";
+
+    table.insert(1, &v1);
+    table.insert(10, &v2);   // collision with 1
+    table.insert(2, &v3)
+    table.insert(7, &v4);
+    table.insert(22, &v5);
+
+    std::cout << "Hash table print output:" << std::endl;
+    table.print();
+
+    printTestResult("testHashTablePrint", passed);
+}
+
 // Deterministic test runner
 void runHashTableDeterministicTests() {
     /*************************************************
@@ -1076,6 +1106,9 @@ void runHashTableDeterministicTests() {
 
     printTestHeader("testHashTableAnalyze");
     testHashTableAnalyze();
+
+    printTestHeader("testHashTablePrint");
+    testHashTablePrint();
 }
 
 // Randomized tests

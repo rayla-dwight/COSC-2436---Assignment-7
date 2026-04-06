@@ -61,6 +61,7 @@ void testHashTableRemoveFromCollisionChain();
 void testHashTableCountAccuracy();
 void testHashTableDuplicateHandling();
 void testHashTableAnalyze();
+void testHashTablePrint();
 // Deterministic test runner
 void runHashTableDeterministicTests();
 // Random test runners
