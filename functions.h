@@ -69,10 +69,8 @@ void runHashTableRandomizedTests();
 void testHashTableRandomizedStress();
 
 /****************
-Full test runners
+Full test runner
 ****************/
-void runLinkedListTests();
-void runHashTableTests();
 void runAllTests();
 
 #endif //HASHTABLE_TEST_FUNCTIONS_H

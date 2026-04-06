@@ -456,10 +456,9 @@ void testLinkedListRandomizedStress() {
     std::vector<int> oracleIds;
     std::vector<std::string> oracleData;
 
-    const int OPERATIONS = 1000;
+    constexpr int OPERATIONS = 1000;
     int operation = 0;
     int id = 0;
-    int index = -1;
     int expectedSize = 0;
     bool expectedFound = false;
     bool actualFound = false;
@@ -475,7 +474,7 @@ void testLinkedListRandomizedStress() {
         id = (rand() % 50) + 1;
         value = "value_" + std::to_string(id);
 
-        index = -1;
+        int index = -1;
         expectedFound = false;
         for (int j = 0; j < static_cast<int>(oracleIds.size()) && !expectedFound; j++) {
             if (oracleIds[j] == id) {
@@ -1108,10 +1107,9 @@ void testHashTableRandomizedStress() {
     std::vector<int> oracleIds;
     std::vector<std::string> oracleData;
 
-    const int OPERATIONS = 1000;
+    constexpr int OPERATIONS = 1000;
     int operation = 0;
     int id = 0;
-    int index = -1;
     int expectedCount = 0;
     bool expectedFound = false;
     bool insertResult = false;
@@ -1125,7 +1123,7 @@ void testHashTableRandomizedStress() {
         id = (rand() % 50) + 1;
         value = "value_" + std::to_string(id);
 
-        index = -1;
+        int index = -1;
         expectedFound = false;
 
         for (int j = 0; j < static_cast<int>(oracleIds.size()) && !expectedFound; j++) {
@@ -1200,19 +1198,25 @@ void testHashTableRandomizedStress() {
     printTestResult("testHashTableRandomizedStress", passed);
 }
 
-/****************************
-Condensed test runners
-****************************/
-// Full linked list test runner
-void runLinkedListTests() {
+/********************
+Condensed test runner
+********************/
+void runAllTests() {
     /*************************************************
-    * Runs the full LinkedList test suite.
+    * Runs the full test suite for the assignment.
     *
     * @param na : na
     * @return (void) : na
     * @exception na : na
-    * @note Executes both deterministic and randomized LinkedList tests.
+    * @note Executes LinkedList and HashTable deterministic
+    *       and randomized tests in sequence.
     *************************************************/
+    printSectionHeader("BEGINNING FULL TEST SUITE");
+
     runLinkedListDeterministicTests();
     runLinkedListRandomizedTests();
+    runHashTableDeterministicTests();
+    runHashTableRandomizedTests();
+
+    printSectionHeader("END OF TEST SUITE");
 }
