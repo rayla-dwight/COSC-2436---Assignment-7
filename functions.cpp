@@ -568,6 +568,464 @@ void testLinkedListRandomizedStress() {
 /****************************
 Hash Table testing functions
 ****************************/
+// Deterministic tests
+void testHashTableStartsEmpty() {
+    /*************************************************
+    * Tests that a newly constructed HashTable is empty.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies count is zero and getData fails properly.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string data = "not empty";
+
+    if (table.count() != 0) {
+        passed = false;
+        printFailureDetail("Expected count to be 0 on new hash table.");
+    }
+
+    if (table.getData(1, &data)) {
+        passed = false;
+        printFailureDetail("Expected getData to fail on empty hash table.");
+    }
+
+    if (data != "") {
+        passed = false;
+        printFailureDetail("Expected missing getData call to clear output string.");
+    }
+
+    printTestResult("testHashTableStartsEmpty", passed);
+}
+
+void testHashTableSingleInsert() {
+    /*************************************************
+    * Tests inserting a single entry into the HashTable.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies count and retrieval after one insert.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string value = "one";
+    std::string data = "";
+
+    if (!table.insert(1, &value)) {
+        passed = false;
+        printFailureDetail("Expected insert to succeed.");
+    }
+
+    if (table.count() != 1) {
+        passed = false;
+        printFailureDetail("Expected count to be 1 after one insert.");
+    }
+
+    if (!table.getData(1, &data)) {
+        passed = false;
+        printFailureDetail("Expected getData to succeed for inserted id.");
+    }
+
+    if (data != "one") {
+        passed = false;
+        printFailureDetail("Expected retrieved data to be \"one\".");
+    }
+
+    printTestResult("testHashTableSingleInsert", passed);
+}
+
+void testHashTableMultipleInsertNoCollision() {
+    /*************************************************
+    * Tests multiple inserts that should not collide.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Uses ids that map to different buckets.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string v1 = "one";
+    std::string v2 = "two";
+    std::string v3 = "three";
+    std::string data = "";
+
+    table.insert(1, &v1);
+    table.insert(2, &v2);
+    table.insert(3, &v3);
+
+    if (table.count() != 3) {
+        passed = false;
+        printFailureDetail("Expected count to be 3 after three inserts.");
+    }
+
+    if (!table.getData(1, &data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected id 1 to retrieve \"one\".");
+    }
+
+    if (!table.getData(2, &data) || data != "two") {
+        passed = false;
+        printFailureDetail("Expected id 2 to retrieve \"two\".");
+    }
+
+    if (!table.getData(3, &data) || data != "three") {
+        passed = false;
+        printFailureDetail("Expected id 3 to retrieve \"three\".");
+    }
+
+    printTestResult("testHashTableMultipleInsertNoCollision", passed);
+}
+
+void testHashTableCollisionInsert() {
+    /*************************************************
+    * Tests multiple inserts that collide into one bucket.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Uses ids that differ by SIZE to force chaining.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string v1 = "one";
+    std::string v2 = "ten";
+    std::string v3 = "nineteen";
+    std::string data = "";
+
+    table.insert(1, &v1);
+    table.insert(10, &v2);
+    table.insert(19, &v3);
+
+    if (table.count() != 3) {
+        passed = false;
+        printFailureDetail("Expected count to be 3 after collision inserts.");
+    }
+
+    if (!table.getData(1, &data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected id 1 to retrieve \"one\" from collision chain.");
+    }
+
+    if (!table.getData(10, &data) || data != "ten") {
+        passed = false;
+        printFailureDetail("Expected id 10 to retrieve \"ten\" from collision chain.");
+    }
+
+    if (!table.getData(19, &data) || data != "nineteen") {
+        passed = false;
+        printFailureDetail("Expected id 19 to retrieve \"nineteen\" from collision chain.");
+    }
+
+    printTestResult("testHashTableCollisionInsert", passed);
+}
+
+void testHashTableGetExistingData() {
+    /*************************************************
+    * Tests retrieval of existing data from the HashTable.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Ensures getData returns true and correct data.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string value = "answer";
+    std::string data = "";
+
+    table.insert(42, &value);
+
+    if (!table.getData(42, &data)) {
+        passed = false;
+        printFailureDetail("Expected getData to succeed for existing id 42.");
+    }
+
+    if (data != "answer") {
+        passed = false;
+        printFailureDetail("Expected retrieved data to be \"answer\".");
+    }
+
+    printTestResult("testHashTableGetExistingData", passed);
+}
+
+void testHashTableGetMissingData() {
+    /*************************************************
+    * Tests retrieval of a missing id from the HashTable.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Ensures getData returns false and clears output string.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string value = "one";
+    std::string data = "not cleared";
+
+    table.insert(1, &value);
+
+    if (table.getData(999, &data)) {
+        passed = false;
+        printFailureDetail("Expected getData to fail for missing id.");
+    }
+
+    if (data != "") {
+        passed = false;
+        printFailureDetail("Expected missing getData call to clear output string.");
+    }
+
+    printTestResult("testHashTableGetMissingData", passed);
+}
+
+void testHashTableRemoveExistingKey() {
+    /*************************************************
+    * Tests removing an existing key from the HashTable.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies count decreases and retrieval fails afterward.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string value = "seven";
+    std::string data = "not cleared";
+
+    table.insert(7, &value);
+
+    if (!table.remove(7)) {
+        passed = false;
+        printFailureDetail("Expected remove to succeed for existing id.");
+    }
+
+    if (table.count() != 0) {
+        passed = false;
+        printFailureDetail("Expected count to be 0 after removal.");
+    }
+
+    if (table.getData(7, &data)) {
+        passed = false;
+        printFailureDetail("Expected getData to fail for removed id.");
+    }
+
+    printTestResult("testHashTableRemoveExistingKey", passed);
+}
+
+void testHashTableRemoveMissingKey() {
+    /*************************************************
+    * Tests removing a key that does not exist.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies remove fails and existing data remains intact.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string value = "seven";
+    std::string data = "";
+
+    table.insert(7, &value);
+
+    if (table.remove(999)) {
+        passed = false;
+        printFailureDetail("Expected remove to fail for missing id.");
+    }
+
+    if (table.count() != 1) {
+        passed = false;
+        printFailureDetail("Expected count to remain 1 after failed removal.");
+    }
+
+    if (!table.getData(7, &data) || data != "seven") {
+        passed = false;
+        printFailureDetail("Expected existing id 7 to remain after failed removal.");
+    }
+
+    printTestResult("testHashTableRemoveMissingKey", passed);
+}
+
+void testHashTableRemoveFromCollisionChain() {
+    /*************************************************
+    * Tests removing one key from a collision chain.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Verifies other collided keys remain accessible.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string v1 = "one";
+    std::string v2 = "ten";
+    std::string v3 = "nineteen";
+    std::string data = "";
+
+    table.insert(1, &v1);
+    table.insert(10, &v2);
+    table.insert(19, &v3);
+
+    if (!table.remove(10)) {
+        passed = false;
+        printFailureDetail("Expected remove to succeed for collided key.");
+    }
+
+    if (table.count() != 2) {
+        passed = false;
+        printFailureDetail("Expected count to be 2 after removing one collided key.");
+    }
+
+    if (table.getData(10, &data)) {
+        passed = false;
+        printFailureDetail("Expected removed collided key to be absent.");
+    }
+
+    if (!table.getData(1, &data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected id 1 to remain after collision-chain removal.");
+    }
+
+    if (!table.getData(19, &data) || data != "nineteen") {
+        passed = false;
+        printFailureDetail("Expected id 19 to remain after collision-chain removal.");
+    }
+
+    printTestResult("testHashTableRemoveFromCollisionChain", passed);
+}
+
+void testHashTableCountAccuracy() {
+    /*************************************************
+    * Tests that count remains accurate across operations.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Covers insert and remove combinations.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string v1 = "one";
+    std::string v2 = "two";
+    std::string v3 = "three";
+
+    if (table.count() != 0) {
+        passed = false;
+        printFailureDetail("Expected initial count to be 0.");
+    }
+
+    table.insert(1, &v1);
+    table.insert(2, &v2);
+    table.insert(3, &v3);
+
+    if (table.count() != 3) {
+        passed = false;
+        printFailureDetail("Expected count to be 3 after three inserts.");
+    }
+
+    table.remove(2);
+
+    if (table.count() != 2) {
+        passed = false;
+        printFailureDetail("Expected count to be 2 after one removal.");
+    }
+
+    table.remove(1);
+    table.remove(3);
+
+    if (table.count() != 0) {
+        passed = false;
+        printFailureDetail("Expected count to return to 0 after all removals.");
+    }
+
+    printTestResult("testHashTableCountAccuracy", passed);
+}
+
+void testHashTableDuplicateHandling() {
+    /*************************************************
+    * Tests that duplicate ids are rejected.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note insert should return false and not increase count.
+    *************************************************/
+    HashTable table;
+    bool passed = true;
+    std::string v1 = "one";
+    std::string v2 = "duplicate";
+    std::string data = "";
+
+    if (!table.insert(1, &v1)) {
+        passed = false;
+        printFailureDetail("Expected first insert to succeed.");
+    }
+
+    if (table.insert(1, &v2)) {
+        passed = false;
+        printFailureDetail("Expected duplicate insert to fail.");
+    }
+
+    if (table.count() != 1) {
+        passed = false;
+        printFailureDetail("Expected count to remain 1 after duplicate insert.");
+    }
+
+    if (!table.getData(1, &data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected original value to remain after duplicate insert attempt.");
+    }
+
+    printTestResult("testHashTableDuplicateHandling", passed);
+}
+
+void testHashTableAnalyze() {
+    /*************************************************
+    * Tests the analyze method using controlled table states.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note This is a visual verification test. PASS means analyze ran.
+    *************************************************/
+    HashTable balancedTable;
+    HashTable collisionTable;
+    bool passed = true;
+
+    std::string v1 = "one";
+    std::string v2 = "two";
+    std::string v3 = "three";
+    std::string v4 = "four";
+    std::string v5 = "five";
+
+    std::string c1 = "one";
+    std::string c2 = "ten";
+    std::string c3 = "nineteen";
+    std::string c4 = "twenty-eight";
+
+    balancedTable.insert(1, &v1);
+    balancedTable.insert(2, &v2);
+    balancedTable.insert(3, &v3);
+    balancedTable.insert(4, &v4);
+    balancedTable.insert(5, &v5);
+
+    collisionTable.insert(1, &c1);
+    collisionTable.insert(10, &c2);
+    collisionTable.insert(19, &c3);
+    collisionTable.insert(28, &c4);
+
+    std::cout << "Balanced table analyze output:" << std::endl;
+    balancedTable.analyze();
+    std::cout << std::endl;
+
+    std::cout << "Collision-heavy table analyze output:" << std::endl;
+    collisionTable.analyze();
+
+    printTestResult("testHashTableAnalyze", passed);
+}
 
 /****************************
 Condensed test runners
