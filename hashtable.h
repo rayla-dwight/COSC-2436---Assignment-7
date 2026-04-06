@@ -19,7 +19,7 @@ class HashTable {
     /************************
     Constructor/Deconstructor
     ************************/
-    explicit HashTable();
+    HashTable();
 
     /****************
     Getters/Accessors
