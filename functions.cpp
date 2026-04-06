@@ -16,7 +16,7 @@ void printTestHeader(const std::string& testName) {
     * Prints a formatted header for an individual test.
     *
     * @param testName : the name of the test being executed
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Provides clear visual separation between tests.
     *************************************************/
@@ -31,7 +31,7 @@ void printSectionHeader(const std::string& sectionName) {
     * Prints a formatted header for a section of tests.
     *
     * @param sectionName : the name of the test section
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Used to group related tests together (e.g., LinkedList, HashTable).
     *************************************************/
@@ -47,7 +47,7 @@ void printTestResult(const std::string& testName, bool passed) {
     *
     * @param testName : the name of the test being reported
     * @param passed : boolean indicating whether the test passed
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Keeps output concise and standardized for all tests.
     *************************************************/
@@ -63,7 +63,7 @@ void printFailureDetail(const std::string& detail) {
     * Prints detailed information about a test failure.
     *
     * @param detail : a descriptive message explaining the failure
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Intended to be used immediately after a failed condition for clarity.
     *************************************************/
@@ -79,7 +79,7 @@ void testLinkedListStartsEmpty() {
     * Tests that a newly constructed LinkedList is empty.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies size is zero and getNode fails properly.
     *************************************************/
@@ -105,7 +105,7 @@ void testLinkedListSingleInsert() {
     * Tests inserting a single node into the LinkedList.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies size and retrieval after one insert.
     *************************************************/
@@ -137,7 +137,7 @@ void testLinkedListMultipleInsert() {
     * Tests inserting multiple nodes into the LinkedList.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies all nodes exist and size is correct.
     *************************************************/
@@ -170,7 +170,7 @@ void testLinkedListGetExistingData() {
     * Tests retrieval of existing data from the list.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures getNode returns true and correct data.
     *************************************************/
@@ -194,7 +194,7 @@ void testLinkedListGetMissingData() {
     * Tests retrieval of a non-existent id.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures getNode returns false when id is missing.
     *************************************************/
@@ -215,7 +215,7 @@ void testLinkedListRemoveHeadNode() {
     * Tests removing the head node of the list.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies remaining nodes are intact.
     *************************************************/
@@ -243,7 +243,7 @@ void testLinkedListRemoveMiddleNode() {
     * Tests removing a middle node.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures links remain intact.
     *************************************************/
@@ -272,7 +272,7 @@ void testLinkedListRemoveTailNode() {
     * Tests removing the tail node.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures tail updates correctly.
     *************************************************/
@@ -299,7 +299,7 @@ void testLinkedListRemoveMissingNode() {
     * Tests removing a node that does not exist.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures structure is unchanged.
     *************************************************/
@@ -324,7 +324,7 @@ void testLinkedListCountAccuracy() {
     * Tests that size remains accurate across operations.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Covers insert and delete combinations.
     *************************************************/
@@ -353,7 +353,7 @@ void testLinkedListDuplicateHandling() {
     * Tests that duplicate ids are rejected.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note addNode should return false and not increase size.
     *************************************************/
@@ -384,7 +384,7 @@ void runLinkedListDeterministicTests() {
     * Runs all deterministic LinkedList tests.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Executes all explicit LinkedList test cases in sequence.
     *************************************************/
@@ -430,7 +430,7 @@ void runLinkedListRandomizedTests() {
     * Runs all randomized LinkedList tests.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Executes randomized stress testing for the LinkedList.
     *************************************************/
@@ -445,7 +445,7 @@ void testLinkedListRandomizedStress() {
     * Performs randomized stress testing on the LinkedList.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Uses a simple vector-based oracle to verify add, delete,
     *       get, exists, isEmpty, and getSize behavior over many operations.
@@ -573,7 +573,7 @@ void testHashTableStartsEmpty() {
     * Tests that a newly constructed HashTable is empty.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies count is zero and getData fails properly.
     *************************************************/
@@ -604,7 +604,7 @@ void testHashTableSingleInsert() {
     * Tests inserting a single entry into the HashTable.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies count and retrieval after one insert.
     *************************************************/
@@ -641,7 +641,7 @@ void testHashTableMultipleInsertNoCollision() {
     * Tests multiple inserts that should not collide.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Uses ids that map to different buckets.
     *************************************************/
@@ -684,7 +684,7 @@ void testHashTableCollisionInsert() {
     * Tests multiple inserts that collide into one bucket.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Uses ids that differ by SIZE to force chaining.
     *************************************************/
@@ -727,7 +727,7 @@ void testHashTableGetExistingData() {
     * Tests retrieval of existing data from the HashTable.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures getData returns true and correct data.
     *************************************************/
@@ -756,7 +756,7 @@ void testHashTableGetMissingData() {
     * Tests retrieval of a missing id from the HashTable.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Ensures getData returns false and clears output string.
     *************************************************/
@@ -785,7 +785,7 @@ void testHashTableRemoveExistingKey() {
     * Tests removing an existing key from the HashTable.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies count decreases and retrieval fails afterward.
     *************************************************/
@@ -819,7 +819,7 @@ void testHashTableRemoveMissingKey() {
     * Tests removing a key that does not exist.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies remove fails and existing data remains intact.
     *************************************************/
@@ -853,7 +853,7 @@ void testHashTableRemoveFromCollisionChain() {
     * Tests removing one key from a collision chain.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Verifies other collided keys remain accessible.
     *************************************************/
@@ -901,7 +901,7 @@ void testHashTableCountAccuracy() {
     * Tests that count remains accurate across operations.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Covers insert and remove combinations.
     *************************************************/
@@ -948,7 +948,7 @@ void testHashTableDuplicateHandling() {
     * Tests that duplicate ids are rejected.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note insert should return false and not increase count.
     *************************************************/
@@ -986,7 +986,7 @@ void testHashTableAnalyze() {
     * Tests the analyze method using controlled table states.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note This is a visual verification test. PASS means analyze ran.
     *************************************************/
@@ -1032,7 +1032,7 @@ void runHashTableDeterministicTests() {
     * Runs all deterministic HashTable tests.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Executes all explicit HashTable test cases in sequence.
     *************************************************/
@@ -1081,7 +1081,7 @@ void runHashTableRandomizedTests() {
     * Runs all randomized HashTable tests.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Executes randomized stress testing for the HashTable.
     *************************************************/
@@ -1096,7 +1096,7 @@ void testHashTableRandomizedStress() {
     * Performs randomized stress testing on the HashTable.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Uses a simple vector-based oracle to verify insert, remove,
     *       getData, and count behavior over many operations.
@@ -1206,7 +1206,7 @@ void runAllTests() {
     * Runs the full test suite for the assignment.
     *
     * @param na : na
-    * @return (void) : na
+    * @return na : na
     * @exception na : na
     * @note Executes LinkedList and HashTable deterministic
     *       and randomized tests in sequence.
