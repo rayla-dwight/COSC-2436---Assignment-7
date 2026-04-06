@@ -43,7 +43,7 @@ public:
 * Getters/Accessors
 ***********************/
     int getSize() const;
-    bool isEmpty();
+    bool isEmpty() const;
     bool exists(int) const;
     bool getNode(int, Data*) const;
 

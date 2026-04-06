@@ -36,14 +36,14 @@ class HashTable {
     /***************
     Print Methods
     ***************/
-    void analyze();
+    void analyze() const;
     void print() const;
 
     private:
     /****************
     Getters/Accessors
     ****************/
-    void getStats(int*, int*, int*, int*);
+    void getStats(int*, int*, int*, int*) const;
 
     /***************
     Setters/Mutators

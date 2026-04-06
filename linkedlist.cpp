@@ -51,7 +51,7 @@ int LinkedList::getSize() const {
     return size;
 }
 
-bool LinkedList::isEmpty() {
+bool LinkedList::isEmpty() const {
 /*************************************************
 * @brief Method to check if the linked list is empty.
 *

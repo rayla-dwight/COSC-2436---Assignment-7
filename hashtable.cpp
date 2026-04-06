@@ -109,7 +109,7 @@ bool HashTable::remove(int id) {
 /****************
 Print Methods
 ****************/
-void HashTable::analyze() {
+void HashTable::analyze() const {
     /*************************************************
     * Analyzes the hash table and prints statistics about its bucket distribution.
     *
@@ -152,7 +152,7 @@ Private Methods
 /****************
 Getters/Accessors
 ****************/
-void HashTable::getStats(int* smallest, int* largest, int* emptyCount, int* average) {
+void HashTable::getStats(int* smallest, int* largest, int* emptyCount, int* average) const{
     /*************************************************
     * @Computes statistics about the hash table distribution.
     *
