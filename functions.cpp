@@ -7,3 +7,65 @@
 ***********************************************************/
 
 #include "functions.h"
+
+/************************
+Printing helper functions
+************************/
+void printTestHeader(const std::string& testName) {
+    /*************************************************
+    * Prints a formatted header for an individual test.
+    *
+    * @param testName : the name of the test being executed
+    * @return (void) : na
+    * @exception na : na
+    * @note Provides clear visual separation between tests.
+    *************************************************/
+    std::cout << std::endl;
+    std::cout << "--------------------------------------------------" << std::endl;
+    std::cout << testName << std::endl;
+    std::cout << "--------------------------------------------------" << std::endl;
+}
+
+void printSectionHeader(const std::string& sectionName) {
+    /*************************************************
+    * Prints a formatted header for a section of tests.
+    *
+    * @param sectionName : the name of the test section
+    * @return (void) : na
+    * @exception na : na
+    * @note Used to group related tests together (e.g., LinkedList, HashTable).
+    *************************************************/
+    std::cout << std::endl;
+    std::cout << "==================================================" << std::endl;
+    std::cout << sectionName << std::endl;
+    std::cout << "==================================================" << std::endl;
+}
+
+void printTestResult(const std::string& testName, bool passed) {
+    /*************************************************
+    * Prints the result of a test as PASS or FAIL.
+    *
+    * @param testName : the name of the test being reported
+    * @param passed : boolean indicating whether the test passed
+    * @return (void) : na
+    * @exception na : na
+    * @note Keeps output concise and standardized for all tests.
+    *************************************************/
+    if (passed) {
+        std::cout << "[PASS] " << testName << std::endl;
+    } else {
+        std::cout << "[FAIL] " << testName << std::endl;
+    }
+}
+
+void printFailureDetail(const std::string& detail) {
+    /*************************************************
+    * Prints detailed information about a test failure.
+    *
+    * @param detail : a descriptive message explaining the failure
+    * @return (void) : na
+    * @exception na : na
+    * @note Intended to be used immediately after a failed condition for clarity.
+    *************************************************/
+    std::cout << "       " << detail << std::endl;
+}
