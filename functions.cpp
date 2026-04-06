@@ -467,11 +467,14 @@ void testLinkedListRandomizedStress() {
     bool addResult = false;
     bool deleteResult = false;
     Data actualData;
-    std::string value = "";
+    std::string value;
+    std::mt19937 rng(static_cast<unsigned int>(std::time(nullptr)));
+    std::uniform_int_distribution<int> opDist(0, 2);
+    std::uniform_int_distribution<int> idDist(1, 50);
 
     for (int i = 0; i < OPERATIONS && passed; i++) {
-        operation = rand() % 3;
-        id = (rand() % 50) + 1;
+        operation = opDist(rng);
+        id = idDist(rng);
         value = "value_" + std::to_string(id);
 
         int index = -1;
@@ -591,7 +594,7 @@ void testHashTableStartsEmpty() {
         printFailureDetail("Expected getData to fail on empty hash table.");
     }
 
-    if (data != "") {
+    if (!data.empty()) {
         passed = false;
         printFailureDetail("Expected missing getData call to clear output string.");
     }
@@ -611,7 +614,7 @@ void testHashTableSingleInsert() {
     HashTable table;
     bool passed = true;
     std::string value = "one";
-    std::string data = "";
+    std::string data;
 
     if (!table.insert(1, &value)) {
         passed = false;
@@ -650,7 +653,7 @@ void testHashTableMultipleInsertNoCollision() {
     std::string v1 = "one";
     std::string v2 = "two";
     std::string v3 = "three";
-    std::string data = "";
+    std::string data;
 
     table.insert(1, &v1);
     table.insert(2, &v2);
@@ -693,7 +696,7 @@ void testHashTableCollisionInsert() {
     std::string v1 = "one";
     std::string v2 = "ten";
     std::string v3 = "nineteen";
-    std::string data = "";
+    std::string data;
 
     table.insert(1, &v1);
     table.insert(10, &v2);
@@ -734,7 +737,7 @@ void testHashTableGetExistingData() {
     HashTable table;
     bool passed = true;
     std::string value = "answer";
-    std::string data = "";
+    std::string data;
 
     table.insert(42, &value);
 
@@ -772,7 +775,7 @@ void testHashTableGetMissingData() {
         printFailureDetail("Expected getData to fail for missing id.");
     }
 
-    if (data != "") {
+    if (!data.empty()) {
         passed = false;
         printFailureDetail("Expected missing getData call to clear output string.");
     }
@@ -826,7 +829,7 @@ void testHashTableRemoveMissingKey() {
     HashTable table;
     bool passed = true;
     std::string value = "seven";
-    std::string data = "";
+    std::string data;
 
     table.insert(7, &value);
 
@@ -862,7 +865,7 @@ void testHashTableRemoveFromCollisionChain() {
     std::string v1 = "one";
     std::string v2 = "ten";
     std::string v3 = "nineteen";
-    std::string data = "";
+    std::string data;
 
     table.insert(1, &v1);
     table.insert(10, &v2);
@@ -956,7 +959,7 @@ void testHashTableDuplicateHandling() {
     bool passed = true;
     std::string v1 = "one";
     std::string v2 = "duplicate";
-    std::string data = "";
+    std::string data;
 
     if (!table.insert(1, &v1)) {
         passed = false;
@@ -1115,12 +1118,15 @@ void testHashTableRandomizedStress() {
     bool insertResult = false;
     bool removeResult = false;
     bool getResult = false;
-    std::string value = "";
-    std::string actualData = "";
+    std::string value;
+    std::string actualData;
+    std::mt19937 rng(static_cast<unsigned int>(std::time(nullptr)));
+    std::uniform_int_distribution<int> opDist(0, 2);
+    std::uniform_int_distribution<int> idDist(1, 50);
 
     for (int i = 0; i < OPERATIONS && passed; i++) {
-        operation = rand() % 3;
-        id = (rand() % 50) + 1;
+        operation = opDist(rng);
+        id = idDist(rng);
         value = "value_" + std::to_string(id);
 
         int index = -1;
@@ -1176,7 +1182,7 @@ void testHashTableRandomizedStress() {
                 printFailureDetail("getData result did not match oracle expectation.");
             }
 
-            if (!expectedFound && actualData != "") {
+            if (!expectedFound && !actualData.empty()) {
                 passed = false;
                 printFailureDetail("Expected missing getData call to clear output string.");
             }

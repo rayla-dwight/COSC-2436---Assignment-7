@@ -10,11 +10,11 @@
 #define HASHTABLE_TEST_FUNCTIONS_H
 
 #include "hashtable.h"
-
 #include <iostream>
 #include <string>
 #include <vector>
 #include <ctime>
+#include <random>
 
 /**************
 Print functions
