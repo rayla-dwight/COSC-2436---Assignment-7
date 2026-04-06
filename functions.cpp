@@ -1027,6 +1027,55 @@ void testHashTableAnalyze() {
     printTestResult("testHashTableAnalyze", passed);
 }
 
+// Deterministic test runner
+void runHashTableDeterministicTests() {
+    /*************************************************
+    * Runs all deterministic HashTable tests.
+    *
+    * @param na : na
+    * @return (void) : na
+    * @exception na : na
+    * @note Executes all explicit HashTable test cases in sequence.
+    *************************************************/
+    printSectionHeader("HASH TABLE DETERMINISTIC TESTS");
+
+    printTestHeader("testHashTableStartsEmpty");
+    testHashTableStartsEmpty();
+
+    printTestHeader("testHashTableSingleInsert");
+    testHashTableSingleInsert();
+
+    printTestHeader("testHashTableMultipleInsertNoCollision");
+    testHashTableMultipleInsertNoCollision();
+
+    printTestHeader("testHashTableCollisionInsert");
+    testHashTableCollisionInsert();
+
+    printTestHeader("testHashTableGetExistingData");
+    testHashTableGetExistingData();
+
+    printTestHeader("testHashTableGetMissingData");
+    testHashTableGetMissingData();
+
+    printTestHeader("testHashTableRemoveExistingKey");
+    testHashTableRemoveExistingKey();
+
+    printTestHeader("testHashTableRemoveMissingKey");
+    testHashTableRemoveMissingKey();
+
+    printTestHeader("testHashTableRemoveFromCollisionChain");
+    testHashTableRemoveFromCollisionChain();
+
+    printTestHeader("testHashTableCountAccuracy");
+    testHashTableCountAccuracy();
+
+    printTestHeader("testHashTableDuplicateHandling");
+    testHashTableDuplicateHandling();
+
+    printTestHeader("testHashTableAnalyze");
+    testHashTableAnalyze();
+}
+
 /****************************
 Condensed test runners
 ****************************/
