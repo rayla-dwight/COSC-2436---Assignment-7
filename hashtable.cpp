@@ -42,7 +42,7 @@ bool HashTable::getData(int id, std::string* data) const {
     *************************************************/
     bool success = false;
 
-    if (data != nullptr) {
+    if (id > 0 && data != nullptr) {
         int index = hash(id);
 
         Data temp;
@@ -89,8 +89,14 @@ bool HashTable::insert(int id, std::string* data) {
     * @exception na : na
     * @note The id must be unique across the entire table and greater than zero.
     *************************************************/
-    int index = hash(id);
-    return list[index].addNode(id, data);
+    bool success = false;
+
+    if (id > 0 && data != nullptr) {
+        int index = hash(id);
+        success = list[index].addNode(id, data);
+    }
+
+    return success;
 }
 
 bool HashTable::remove(int id) {
@@ -102,8 +108,14 @@ bool HashTable::remove(int id) {
     * @exception na : na
     * @note none
     *************************************************/
-    int index = hash(id);
-    return list[index].deleteNode(id);
+    bool success = false;
+
+    if (id > 0) {
+        int index = hash(id);
+        success = list[index].deleteNode(id);
+    }
+
+    return success;
 }
 
 /****************
