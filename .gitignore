@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Unignore desired files
+!*.cpp
+!*.h
+!.gitignore
+!*.md
