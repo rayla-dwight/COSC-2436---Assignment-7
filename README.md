@@ -37,4 +37,4 @@ The tail pointer allows constant-time insertion at the end of the linked list, w
 The lack of a previous pointer simplifies node structure and reduces memory overhead, but it makes deletion more complex. Specifically, removing a node requires tracking the previous node during traversal, which adds slight complexity to the delete operation.
 
 ### d. AI Usage
-AI was used to assist in structuring the test harness and refining edge-case coverage, but adjustments were required to align with the exact assignment specifications. In particular, function signatures and pointer-based interfaces had to be corrected to match the provided LinkedList and HashTable implementations.
+Using AI for this assignment proved helpful in reducing implementation time for the very robust test cases, however it required significant oversight. In particular, function signatures and pointer-based interfaces had to be corrected to match the provided LinkedList and HashTable implementations. It also produced heavy hash table methods that would have resulted in performance nearing O=n which required reworking numerous times.
