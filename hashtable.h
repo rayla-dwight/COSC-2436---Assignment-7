@@ -9,4 +9,6 @@
 #ifndef CLASSES_HASHTABLE_H
 #define CLASSES_HASHTABLE_H
 
+#include "linkedlist.h"
+
 #endif //CLASSES_HASHTABLE_H

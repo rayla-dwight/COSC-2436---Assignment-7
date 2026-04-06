@@ -9,4 +9,6 @@
 #ifndef HASHTABLE_TEST_FUNCTIONS_H
 #define HASHTABLE_TEST_FUNCTIONS_H
 
+#include "hashtable.h"
+
 #endif //HASHTABLE_TEST_FUNCTIONS_H
