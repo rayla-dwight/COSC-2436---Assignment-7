@@ -1,6 +1,10 @@
-//
-// Created by edwight on 4/5/26.
-//
+/***********************************************************
+* Name: Rayla Dwight
+* Assignment: COSC-2436 Assignment 7 Hash Tables
+* Purpose: Header file for the functions module which hosts the
+* functions used to test the Hash Table. All directives for the
+* testing functions are located here.
+***********************************************************/
 
 #ifndef UNTITLED_FUNCTIONS_H
 #define UNTITLED_FUNCTIONS_H
