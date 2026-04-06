@@ -12,6 +12,7 @@
 
 #include "linkedlist.h"
 #include "functions.h"
+#include "hashtable.h"
 
 int main();
 
