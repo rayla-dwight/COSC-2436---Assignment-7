@@ -43,7 +43,7 @@ class HashTable {
     /****************
     Getters/Accessors
     ****************/
-    void getStats(int* smallest, int* largest, int* emptyCount, int* average);
+    void getStats(int*, int*, int*, int*);
 
     /***************
     Setters/Mutators

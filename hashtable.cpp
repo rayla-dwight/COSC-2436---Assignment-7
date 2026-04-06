@@ -36,8 +36,8 @@ bool HashTable::getData(int id, std::string* data) const {
     *
     * @param id : the integer identifier used to locate the data in the hash table
     * @param data : a pointer to a string where the retrieved data will be stored if found
-    * @exception na : na
     * @return (bool) : true if the id was found and data was retrieved, false otherwise
+    * @exception na : na
     * @note If the id is not found, the provided string is set to an empty string.
     *************************************************/
     bool success = false;
@@ -63,8 +63,8 @@ int HashTable::count() const {
     * Counts the total number of entries currently stored in the hash table.
     *
     * @param na : na
-    * @exception na : na
     * @return (int) : the total number of nodes across all linked list buckets
+    * @exception na : na
     * @note none
     *************************************************/
     int total = 0;
@@ -85,8 +85,8 @@ bool HashTable::insert(int id, std::string* data) {
     *
     * @param (int) id : the integer identifier for the data to be inserted
     * @param (string*) data : a pointer to the string data to be stored in the hash table
-    * @exception na : na
     * @return (bool) : true if insertion was successful, false otherwise
+    * @exception na : na
     * @note The id must be unique across the entire table and greater than zero.
     *************************************************/
     int index = hash(id);
@@ -98,8 +98,8 @@ bool HashTable::remove(int id) {
     * Removes the entry with the given id from the hash table.
     *
     * @param (int) id : the integer identifier of the entry to be removed from the hash table
-    * @exception na : na
     * @return (bool) : true if the entry was found and removed, false otherwise
+    * @exception na : na
     * @note none
     *************************************************/
     int index = hash(id);
@@ -114,8 +114,8 @@ void HashTable::analyze() {
     * Analyzes the hash table and prints statistics about its bucket distribution.
     *
     * @param na : na
-    * @exception na : na
     * @return na : na
+    * @exception na : na
     * @note The average list size is computed using only non-empty buckets.
     *************************************************/
     int smallest;
@@ -136,8 +136,8 @@ void HashTable::print() const {
     * Prints the contents of the hash table by traversing each bucket.
     *
     * @param na : na
-    * @exception na : na
     * @return na : na
+    * @exception na : na
     * @note Each index represents a bucket and displays the ids stored in its linked list.
     *************************************************/
     for (int i = 0; i < SIZE; i++) {
@@ -153,6 +153,17 @@ Private Methods
 Getters/Accessors
 ****************/
 void HashTable::getStats(int* smallest, int* largest, int* emptyCount, int* average) {
+    /*************************************************
+    * @Computes statistics about the hash table distribution.
+    *
+    * @param (int*) smallest : pointer to store the size of the smallest bucket
+    * @param (int*) largest : pointer to store the size of the largest bucket
+    * @param (int*) emptyCount : pointer to store the number of empty buckets
+    * @param (int*) average : pointer to store the average size of non-empty buckets
+    * @return na : na
+    * @exception na : na
+    * @note The average is computed using only non-empty buckets.
+    *************************************************/
     int numFilledHashes = 0;
     int totalNodes = 0;
 
