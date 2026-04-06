@@ -26,7 +26,6 @@ class HashTable {
     ****************/
     bool getData(int, std::string*) const;
     int count() const;
-    void print() const;
     void analyze() const;
 
     /***************
@@ -34,6 +33,11 @@ class HashTable {
     ***************/
     bool insert(int, std::string*);
     bool remove(int);
+
+    /***************
+    Print Methods
+    ***************/
+    void print() const;
 
     private:
     /***************
