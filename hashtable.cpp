@@ -76,12 +76,59 @@ int HashTable::count() const {
     return total;
 }
 
-
-
-
 /****************
 Setters/Mutators
 ****************/
+
+/****************
+Print Methods
+****************/
+void HashTable::analyze() {
+    /*************************************************
+    * Analyzes the hash table and prints statistics about its bucket distribution.
+    *
+    * @param na : na
+    * @exception : na
+    * @return : void
+    * @note The average list size is computed using only non-empty buckets.
+    *************************************************/
+    int smallest = list[0].getSize();
+    int largest = list[0].getSize();
+    int emptyCount = 0;
+    int filledCount = 0;
+    int totalNodes = 0;
+    int average = 0; // corrected AI from double to match assignment style
+
+    for (int i = 0; i < SIZE; i++) {
+        int currentSize = list[i].getSize();
+
+        if (currentSize < smallest) {
+            smallest = currentSize;
+        }
+
+        if (currentSize > largest) {
+            largest = currentSize;
+        }
+
+        if (currentSize == 0) {
+            emptyCount++;
+        } else {
+            filledCount++;
+            totalNodes += currentSize;
+        }
+    }
+
+    if (filledCount > 0) {
+        average = totalNodes / filledCount;
+    }
+
+    std::cout << "smallest list: " << smallest << " nodes" << std::endl;
+    std::cout << "largest list: " << largest << " nodes" << std::endl;
+    std::cout << "average list size: " << average << " nodes" << std::endl;
+    std::cout << "number of empty table entries: " << emptyCount << std::endl;
+}
+
+
 
 /*************************************
 Private Methods
