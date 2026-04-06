@@ -30,6 +30,34 @@ Public Methods
 /****************
 Getters/Accessors
 ****************/
+bool HashTable::getData(int id, std::string* data) const {
+    /*************************************************
+    * Retrieves the string data associated with a given id.
+    *
+    * @param id : the integer identifier used to locate the data in the hash table
+    * @param data : a pointer to a string where the retrieved data will be stored if found
+    * @exception : na
+    * @return (bool) : true if the id was found and data was retrieved, false otherwise
+    * @note If the id is not found, the provided string is set to an empty string.
+    *************************************************/
+    bool success = false;
+
+    if (data != nullptr) {
+        int index = hash(id);
+
+        Data temp;
+
+        if (list[index].getNode(id, &temp)) {
+            *data = temp.data;
+            success = true;
+        } else {
+            *data = "";
+        }
+    }
+
+    return success;
+}
+
 
 
 
